@@ -37,7 +37,7 @@ const HERO_SLIDES = [
     title: 'Bring Home ',
     highlight: 'Living Greens',
     titleEnd: ' & Artisanal Pots',
-    desc: 'Shop sculptural ceramic planters, matching 3-piece sets with drain trays, balcony hook pots, and elevated metal stands — thoughtfully curated at The Mitty by Astrikcoders.',
+    desc: 'Shop sculptural ceramic planters, matching 3-piece sets with drain trays, balcony hook pots, and elevated metal stands — thoughtfully curated at The Mitty.',
     ctaLabel: 'Explore Categories',
     ctaTarget: 'categories-section',
     secondaryLabel: 'View All 18 Planters',
@@ -339,7 +339,7 @@ export default function Storefront() {
           <span>🚚 <strong>FREE SHIPPING</strong> ON ORDERS ABOVE ₹499</span>
           <span>🪴 <strong>CERAMIC SETS OF 3</strong> STARTING AT ₹850</span>
           <span>🛡️ <strong>30-DAY SAFE PACKAGING</strong> REPLACEMENT GUARANTEE</span>
-          <span>🌿 <strong>THE MITTY BY ASTRIKCODERS</strong> · PLANTS &amp; BEAUTIFUL POTS</span>
+          <span>🌿 <strong>THE MITTY</strong> · PLANTS &amp; BEAUTIFUL POTS</span>
           <span>🚚 <strong>FREE SHIPPING</strong> ON ORDERS ABOVE ₹499</span>
           <span>🪴 <strong>CERAMIC SETS OF 3</strong> STARTING AT ₹850</span>
           <span>🛡️ <strong>30-DAY SAFE PACKAGING</strong> REPLACEMENT GUARANTEE</span>
@@ -355,7 +355,6 @@ export default function Storefront() {
               alt="The Mitty"
               className="brand-logo-img"
             />
-            <span className="brand-byline">by Astrikcoders</span>
           </a>
 
           <div className="search-box">
@@ -738,7 +737,7 @@ export default function Storefront() {
             From Our Studio to Your Home
           </h2>
           <p className="section-subtitle" style={{ color: 'rgba(255,255,255,0.88)' }}>
-            Every planter at The Mitty by Astrikcoders goes through careful curation and shock-proof packaging
+            Every planter at The Mitty goes through careful curation and shock-proof packaging
           </p>
 
           <div className="process-grid">
@@ -762,7 +761,7 @@ export default function Storefront() {
           <div style={{ textAlign: 'center' }}>
             <h2 className="section-h2">The Mitty vs The Rest</h2>
             <p className="section-subtitle">
-              Why plant parents choose The Mitty by Astrikcoders over local roadside stalls
+              Why plant parents choose The Mitty over local roadside stalls
             </p>
           </div>
 
@@ -1112,7 +1111,7 @@ export default function Storefront() {
                   <CheckCircle2 size={44} color="#00b566" style={{ margin: '0 auto 12px' }} />
                   <h4 style={{ margin: '0 0 6px', fontSize: '18px' }}>Order Confirmed!</h4>
                   <p style={{ margin: 0, fontSize: '13px', color: '#5a5f66' }}>
-                    Thank you for shopping with The Mitty by Astrikcoders. Your planters are being packed with care.
+                    Thank you for shopping with The Mitty. Your planters are being packed with care.
                   </p>
                 </div>
               ) : cart.length === 0 ? (
