@@ -119,6 +119,30 @@
   gap: 10px;
 }
 
+.mobile-menu-btn,
+.mobile-search-toggle,
+.mobile-search-bar {
+  display: none;
+}
+
+.mobile-drawer-link {
+  background: none;
+  border: none;
+  border-radius: 8px;
+  padding: 12px 14px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--color-text);
+  text-align: left;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.mobile-drawer-link:hover,
+.mobile-drawer-link.active {
+  background: var(--color-primary-soft);
+  color: var(--color-primary-dark);
+}
+
 .icon-btn-outline {
   width: 38px;
   height: 38px;
@@ -1522,12 +1546,31 @@
 }
 
 @media (max-width: 768px) {
-  .header-nav-inner {
-    flex-wrap: nowrap;
-    overflow-x: auto;
-    justify-content: flex-start;
-    gap: 16px;
-    padding: 0 14px;
+  .header-nav-row {
+    display: none;
+  }
+  .mobile-menu-btn {
+    display: grid;
+    place-items: center;
+    width: 36px;
+    height: 36px;
+    border-radius: var(--radius-pill);
+    border: 1px solid var(--color-border-card);
+    background: #ffffff;
+    color: var(--color-text);
+  }
+  .desktop-search-box,
+  .desktop-only-btn {
+    display: none;
+  }
+  .mobile-search-toggle {
+    display: grid;
+  }
+  .mobile-search-bar {
+    display: block;
+    padding: 0 14px 10px;
+    background: #ffffff;
+    border-top: 1px solid rgba(212, 212, 212, 0.35);
   }
 }
 
@@ -1537,36 +1580,31 @@
     padding: 6px 0;
   }
   .header-inner {
-    flex-wrap: wrap;
+    flex-wrap: nowrap;
     padding: 8px 14px;
-    gap: 8px 10px;
+    gap: 10px;
+    height: 56px;
   }
   .brand {
-    gap: 6px;
+    margin: 0 auto;
   }
   .brand-logo-img {
     height: 36px;
   }
-  .brand-byline {
-    font-size: 9px;
-    padding: 2px 7px;
-  }
   .header-actions {
-    gap: 8px;
+    gap: 6px;
   }
   .icon-btn-outline {
     width: 34px;
     height: 34px;
   }
   .cart-trigger {
-    padding: 6px 12px;
+    padding: 6px 10px;
     font-size: 12px;
-    gap: 6px;
+    gap: 5px;
   }
-  .search-box {
-    order: 3;
-    max-width: 100%;
-    flex-basis: 100%;
+  .cart-label {
+    display: none;
   }
   .search-box input {
     padding: 8px 14px 8px 36px;
@@ -1575,13 +1613,95 @@
   .search-icon {
     left: 12px;
   }
-  .nav-link-btn {
-    padding: 8px 2px;
+  .hero-section {
+    padding: 12px 0 10px;
+  }
+  .hero-card {
+    grid-template-columns: 1fr;
+    min-height: auto;
+  }
+  .hero-media {
+    order: -1;
+    height: 210px;
+    min-height: 210px;
+  }
+  .hero-arrow {
+    display: none;
+  }
+  .hero-dots {
+    position: static;
+    transform: none;
+    justify-content: center;
+    padding: 0 0 12px;
+    background: transparent;
+  }
+  .hero-content {
+    padding: 20px 18px 14px;
+    gap: 10px;
+  }
+  .hero-title {
+    font-size: 26px;
+  }
+  .hero-desc {
+    font-size: 13px;
+  }
+  .yellow-usp-strip {
+    grid-template-columns: repeat(2, 1fr);
+    padding: 12px;
+    gap: 10px;
+    margin: 10px 0 16px;
+  }
+  .yellow-usp-item {
+    padding: 2px 4px;
+    gap: 8px;
+  }
+  .yellow-usp-icon {
+    width: 32px;
+    height: 32px;
+  }
+  .yellow-usp-item h4 {
+    font-size: 12px;
+  }
+  .yellow-usp-item p {
+    font-size: 10px;
+  }
+  .circular-cat-band {
+    padding: 18px 12px;
+    margin-bottom: 20px;
+  }
+  .circular-cat-btn {
+    min-width: 78px;
+    gap: 6px;
+  }
+  .circular-cat-avatar {
+    width: 66px;
+    height: 66px;
+  }
+  .circular-cat-label {
+    font-size: 11px;
+  }
+  .product-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+  }
+  .product-card {
+    padding: 7px;
+    gap: 7px;
+  }
+  .product-title {
+    font-size: 12px;
+  }
+  .product-meta-row {
+    font-size: 10px;
+  }
+  .price-current {
+    font-size: 14px;
+  }
+  .product-footer .btn-primary {
+    padding: 5px 10px;
     font-size: 11px;
   }
   .category-cards-grid,
-  .product-grid,
-  .yellow-usp-strip,
   .process-grid,
   .testimonials-grid,
   .guides-grid,
@@ -1592,11 +1712,5 @@
   .comparison-row {
     grid-template-columns: 1.2fr 1fr 1fr 1fr;
     font-size: 11px;
-  }
-  .hero-content {
-    padding: 28px 22px;
-  }
-  .hero-title {
-    font-size: 28px;
   }
 }

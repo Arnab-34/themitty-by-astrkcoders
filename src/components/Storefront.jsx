@@ -25,6 +25,7 @@ import {
   Facebook,
   Youtube,
   BadgeCheck,
+  Menu,
 } from 'lucide-react';
 import { CATEGORIES, PRODUCTS } from '../data/catalog';
 import { ProductCard } from './ProductCard';
@@ -207,6 +208,8 @@ export default function Storefront() {
   const [orderPlaced, setOrderPlaced] = useState(false);
   const [newsletterEmail, setNewsletterEmail] = useState('');
   const [newsletterSaved, setNewsletterSaved] = useState(false);
+  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const [isMobileSearchOpen, setIsMobileSearchOpen] = useState(false);
   const lenisRef = useRef(null);
 
   useEffect(() => {
@@ -326,6 +329,7 @@ export default function Storefront() {
 
   const handleCategorySelect = (catId) => {
     setSelectedCategory(catId);
+    setIsMobileMenuOpen(false);
     scrollToSection('catalog-section');
   };
 
@@ -346,9 +350,18 @@ export default function Storefront() {
         </div>
       </div>
 
-      {/* Two-Row Sticky Header */}
+      {/* Two-Row Desktop / Single-Row Mobile Sticky Header */}
       <header className="site-header">
         <div className="header-inner">
+          <button
+            type="button"
+            className="mobile-menu-btn"
+            onClick={() => setIsMobileMenuOpen(true)}
+            aria-label="Open menu"
+          >
+            <Menu size={22} />
+          </button>
+
           <a href="#top" className="brand">
             <img
               src="/images/the-mitty-logo.jpg"
@@ -357,7 +370,7 @@ export default function Storefront() {
             />
           </a>
 
-          <div className="search-box">
+          <div className="search-box desktop-search-box">
             <Search size={16} className="search-icon" />
             <input
               type="text"
@@ -370,7 +383,15 @@ export default function Storefront() {
           <div className="header-actions">
             <button
               type="button"
-              className="icon-btn-outline"
+              className="icon-btn-outline mobile-search-toggle"
+              onClick={() => setIsMobileSearchOpen((v) => !v)}
+              aria-label="Toggle search"
+            >
+              <Search size={16} />
+            </button>
+            <button
+              type="button"
+              className="icon-btn-outline desktop-only-btn"
               onClick={() => scrollToSection('guides-section')}
               aria-label="Care Guides & Account"
               title="Plant & Pot Care Guides"
@@ -383,11 +404,26 @@ export default function Storefront() {
               onClick={() => setIsCartOpen(true)}
             >
               <ShoppingCart size={16} />
-              Cart
+              <span className="cart-label">Cart</span>
               <span className="cart-count">{totalItems}</span>
             </button>
           </div>
         </div>
+
+        {isMobileSearchOpen && (
+          <div className="mobile-search-bar">
+            <div className="search-box" style={{ maxWidth: '100%' }}>
+              <Search size={15} className="search-icon" />
+              <input
+                type="text"
+                placeholder="Search ceramic pots, sets, metal stands..."
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+                autoFocus
+              />
+            </div>
+          </div>
+        )}
 
         {/* Row 2: Horizontal Category Navigation */}
         <nav className="header-nav-row" aria-label="Primary categories">
@@ -1013,6 +1049,66 @@ export default function Storefront() {
       >
         <MessageCircle size={24} />
       </button>
+
+      {/* Mobile Slide-Out Navigation Drawer */}
+      {isMobileMenuOpen && (
+        <div
+          className="drawer-backdrop"
+          style={{ justifyContent: 'flex-start' }}
+          onClick={() => setIsMobileMenuOpen(false)}
+        >
+          <aside
+            className="drawer-panel"
+            style={{ maxWidth: '300px' }}
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', paddingBottom: '14px', borderBottom: '1px solid var(--color-border-card)' }}>
+              <img src="/images/the-mitty-logo.jpg" alt="The Mitty" style={{ height: '38px', width: 'auto' }} />
+              <button
+                type="button"
+                className="modal-close"
+                style={{ position: 'static' }}
+                onClick={() => setIsMobileMenuOpen(false)}
+                aria-label="Close menu"
+              >
+                <X size={16} />
+              </button>
+            </div>
+            <nav style={{ display: 'flex', flexDirection: 'column', gap: '6px', marginTop: '16px' }}>
+              {CATEGORIES.map((cat) => (
+                <button
+                  key={cat.id}
+                  type="button"
+                  className={`mobile-drawer-link ${selectedCategory === cat.id ? 'active' : ''}`}
+                  onClick={() => handleCategorySelect(cat.id)}
+                >
+                  {cat.name}
+                </button>
+              ))}
+              <button
+                type="button"
+                className="mobile-drawer-link"
+                onClick={() => {
+                  setIsMobileMenuOpen(false);
+                  scrollToSection('combos-section');
+                }}
+              >
+                Combos at Special Prices
+              </button>
+              <button
+                type="button"
+                className="mobile-drawer-link"
+                onClick={() => {
+                  setIsMobileMenuOpen(false);
+                  scrollToSection('guides-section');
+                }}
+              >
+                Plant &amp; Pot Care Guides
+              </button>
+            </nav>
+          </aside>
+        </div>
+      )}
 
       {/* Quick View Modal */}
       {quickViewProduct && (
