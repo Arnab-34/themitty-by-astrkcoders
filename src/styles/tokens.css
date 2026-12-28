@@ -1,0 +1,66 @@
+:root {
+  /* Reference Design Tokens (Ugaoo-inspired for The mittyby Astrikcoders) */
+  --color-primary: #00b566;
+  --color-primary-dark: #009955;
+  --color-primary-soft: rgba(0, 181, 102, 0.1);
+  --color-bg: #fff6f4;
+  --color-surface: #ffffff;
+  --color-text: #212326;
+  --color-text-muted: #5a5f66;
+  --color-heading-h2: #1c1c1c;
+  --color-heading-h3: #ffffff;
+  --color-link: #0000ee;
+  --color-border-card: rgba(212, 212, 212, 0.6);
+
+  /* Typography */
+  --font-family-body: 'Outfit', sans-serif;
+  --font-size-h2: 26px;
+  --font-size-h3: 24px;
+  --line-height-h3: 28.8px;
+
+  /* Radii */
+  --radius-pill: 50px;
+  --radius-card: 12px;
+  --radius-button: 4px;
+
+  /* Spacing Scale */
+  --space-1: 4px;
+  --space-2: 7px;
+  --space-3: 10px;
+  --space-4: 12px;
+  --space-5: 16px;
+  --space-6: 30px;
+
+  /* Shadows */
+  --shadow-card: 0 4px 18px rgba(33, 35, 38, 0.05);
+  --shadow-card-hover: 0 12px 28px rgba(33, 35, 38, 0.1);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-family-body);
+  font-weight: 400;
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  -webkit-font-smoothing: antialiased;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+button {
+  font-family: var(--font-family-body);
+  cursor: pointer;
+}
