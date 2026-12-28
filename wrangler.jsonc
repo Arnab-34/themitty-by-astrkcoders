@@ -1,6 +1,7 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "the-mitty-by-astrikcoders",
+  "account_id": "1b75777c093d0e8126ab9a7168aa531b",
   "compatibility_date": "2025-12-28",
   "assets": {
     "directory": "./out"
