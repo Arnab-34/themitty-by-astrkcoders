@@ -1,19 +1,14 @@
+import Link from 'next/link';
 import { Star, ShoppingBag } from 'lucide-react';
 
-export function ProductCard({ product, onAddToCart, onQuickView }) {
+export function ProductCard({ product, onAddToCart }) {
   const discount = product.originalPrice
     ? Math.round(((product.originalPrice - product.price) / product.originalPrice) * 100)
     : 0;
 
   return (
     <article className="product-card">
-      <div
-        className="product-thumb-wrap"
-        onClick={() => onQuickView(product)}
-        role="button"
-        tabIndex={0}
-        onKeyDown={(e) => e.key === 'Enter' && onQuickView(product)}
-      >
+      <Link href={`/products/${product.id}`} className="product-thumb-wrap">
         <img src={product.image} alt={product.name} loading="lazy" />
         {product.badge && <span className="product-badge-yellow">{product.badge}</span>}
         {discount > 0 && <span className="product-discount-pill">{discount}% OFF</span>}
@@ -22,17 +17,15 @@ export function ProductCard({ product, onAddToCart, onQuickView }) {
           {product.rating}
         </span>
         <span className="product-size-tag">{product.size}</span>
-      </div>
+      </Link>
 
       <div className="product-body">
         <span className="product-cat-label">{product.categoryLabel}</span>
-        <h4
-          className="product-title"
-          onClick={() => onQuickView(product)}
-          title={product.name}
-        >
-          {product.name}
-        </h4>
+        <Link href={`/products/${product.id}`} style={{ textDecoration: 'none' }}>
+          <h4 className="product-title" title={product.name}>
+            {product.name}
+          </h4>
+        </Link>
         <div className="product-meta-row">
           <span>{product.material}</span>
           <span>{product.reviews} reviews</span>

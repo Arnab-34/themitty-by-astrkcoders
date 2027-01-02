@@ -12,8 +12,6 @@ import {
   Sprout,
   X,
   Star,
-  ExternalLink,
-  CheckCircle2,
   ChevronLeft,
   ChevronRight,
   Check,
@@ -29,8 +27,7 @@ import {
 } from 'lucide-react';
 import { CATEGORIES, PRODUCTS } from '../data/catalog';
 import { ProductCard } from './ProductCard';
-
-const CART_STORAGE_KEY = 'the_mitty_cart_v1';
+import { useCart } from '../context/CartContext';
 
 const HERO_SLIDES = [
   {
@@ -197,15 +194,11 @@ const CARE_GUIDES = [
 ];
 
 export default function Storefront() {
+  const { totalItems, setIsCartOpen, addToCart } = useCart();
   const [selectedCategory, setSelectedCategory] = useState('all');
   const [searchQuery, setSearchQuery] = useState('');
   const [sortBy, setSortBy] = useState('featured');
   const [heroIndex, setHeroIndex] = useState(0);
-  const [cart, setCart] = useState([]);
-  const [cartLoaded, setCartLoaded] = useState(false);
-  const [isCartOpen, setIsCartOpen] = useState(false);
-  const [quickViewProduct, setQuickViewProduct] = useState(null);
-  const [orderPlaced, setOrderPlaced] = useState(false);
   const [newsletterEmail, setNewsletterEmail] = useState('');
   const [newsletterSaved, setNewsletterSaved] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
@@ -234,26 +227,6 @@ export default function Storefront() {
       lenisRef.current = null;
     };
   }, []);
-
-  useEffect(() => {
-    try {
-      const saved = window.localStorage.getItem(CART_STORAGE_KEY);
-      if (saved) setCart(JSON.parse(saved));
-    } catch {
-      // Ignore storage read errors
-    } finally {
-      setCartLoaded(true);
-    }
-  }, []);
-
-  useEffect(() => {
-    if (!cartLoaded) return;
-    try {
-      window.localStorage.setItem(CART_STORAGE_KEY, JSON.stringify(cart));
-    } catch {
-      // Ignore storage write errors
-    }
-  }, [cart, cartLoaded]);
 
   const categoryCards = CATEGORIES.filter((c) => c.id !== 'all');
 
@@ -291,31 +264,6 @@ export default function Storefront() {
       }))
       .filter((group) => group.items.length > 0);
   }, [selectedCategory, filteredProducts, categoryCards]);
-
-  const addToCart = (product) => {
-    setOrderPlaced(false);
-    setCart((prev) => {
-      const existing = prev.find((i) => i.id === product.id);
-      if (existing) {
-        return prev.map((i) =>
-          i.id === product.id ? { ...i, qty: i.qty + 1 } : i
-        );
-      }
-      return [...prev, { ...product, qty: 1 }];
-    });
-    setIsCartOpen(true);
-  };
-
-  const updateQty = (id, delta) => {
-    setCart((prev) =>
-      prev
-        .map((i) => (i.id === id ? { ...i, qty: i.qty + delta } : i))
-        .filter((i) => i.qty > 0)
-    );
-  };
-
-  const totalItems = cart.reduce((sum, i) => sum + i.qty, 0);
-  const subtotal = cart.reduce((sum, i) => sum + i.price * i.qty, 0);
 
   const scrollToSection = (sectionId) => {
     const el = document.getElementById(sectionId);
@@ -719,8 +667,7 @@ export default function Storefront() {
                     <ProductCard
                       key={product.id}
                       product={product}
-                      onAddToCart={addToCart}
-                      onQuickView={setQuickViewProduct}
+                      onAddToCart={(item) => addToCart(item)}
                     />
                   ))}
                 </div>
@@ -1106,159 +1053,6 @@ export default function Storefront() {
                 Plant &amp; Pot Care Guides
               </button>
             </nav>
-          </aside>
-        </div>
-      )}
-
-      {/* Quick View Modal */}
-      {quickViewProduct && (
-        <div
-          className="modal-backdrop"
-          onClick={() => setQuickViewProduct(null)}
-        >
-          <div className="modal-card" onClick={(e) => e.stopPropagation()}>
-            <button
-              type="button"
-              className="modal-close"
-              onClick={() => setQuickViewProduct(null)}
-              aria-label="Close modal"
-            >
-              <X size={16} />
-            </button>
-            <div className="modal-img">
-              <img src={quickViewProduct.image} alt={quickViewProduct.name} />
-            </div>
-            <div className="modal-body">
-              <span className="product-cat-label">
-                {quickViewProduct.categoryLabel}
-              </span>
-              <h2 className="section-h2" style={{ lineHeight: 1.25 }}>
-                {quickViewProduct.name}
-              </h2>
-              <div className="product-meta-row">
-                <span>Size: {quickViewProduct.size} · {quickViewProduct.material}</span>
-                <span className="product-rating">
-                  <Star size={14} fill="#f59e0b" color="#f59e0b" />
-                  {quickViewProduct.rating} ({quickViewProduct.reviews} reviews)
-                </span>
-              </div>
-              <p style={{ margin: 0, fontSize: '14px', lineHeight: 1.6, color: '#5a5f66' }}>
-                {quickViewProduct.description}
-              </p>
-              <div className="price-group" style={{ marginTop: '4px' }}>
-                <span className="price-current" style={{ fontSize: '22px' }}>
-                  ₹{quickViewProduct.price}
-                </span>
-                {quickViewProduct.originalPrice && (
-                  <span className="price-old">₹{quickViewProduct.originalPrice}</span>
-                )}
-              </div>
-              <div style={{ display: 'flex', alignItems: 'center', gap: '12px', marginTop: '8px' }}>
-                <button
-                  type="button"
-                  className="btn-primary btn-primary-lg"
-                  onClick={() => {
-                    addToCart(quickViewProduct);
-                    setQuickViewProduct(null);
-                  }}
-                >
-                  Add to Cart
-                </button>
-                <a
-                  href={quickViewProduct.sourceUrl}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="ref-link"
-                  style={{ display: 'inline-flex', alignItems: 'center', gap: '4px' }}
-                >
-                  Source Listing <ExternalLink size={12} />
-                </a>
-              </div>
-            </div>
-          </div>
-        </div>
-      )}
-
-      {/* Cart Drawer */}
-      {isCartOpen && (
-        <div
-          className="drawer-backdrop"
-          onClick={() => setIsCartOpen(false)}
-        >
-          <aside className="drawer-panel" onClick={(e) => e.stopPropagation()}>
-            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-              <h2 className="section-h2" style={{ fontSize: '20px' }}>
-                Your Cart ({totalItems})
-              </h2>
-              <button
-                type="button"
-                className="modal-close"
-                style={{ position: 'static' }}
-                onClick={() => setIsCartOpen(false)}
-                aria-label="Close cart"
-              >
-                <X size={16} />
-              </button>
-            </div>
-
-            <div className="drawer-items">
-              {orderPlaced ? (
-                <div style={{ textAlign: 'center', padding: '40px 16px' }}>
-                  <CheckCircle2 size={44} color="#00b566" style={{ margin: '0 auto 12px' }} />
-                  <h4 style={{ margin: '0 0 6px', fontSize: '18px' }}>Order Confirmed!</h4>
-                  <p style={{ margin: 0, fontSize: '13px', color: '#5a5f66' }}>
-                    Thank you for shopping with The Mitty. Your planters are being packed with care.
-                  </p>
-                </div>
-              ) : cart.length === 0 ? (
-                <p style={{ color: '#5a5f66', fontSize: '14px', textAlign: 'center', marginTop: '40px' }}>
-                  Your cart is empty. Add your favorite ceramic or garden pots!
-                </p>
-              ) : (
-                cart.map((item) => (
-                  <div key={item.id} className="cart-item">
-                    <img src={item.image} alt={item.name} />
-                    <div style={{ flex: 1, minWidth: 0 }}>
-                      <div style={{ fontSize: '13px', fontWeight: 600, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
-                        {item.name}
-                      </div>
-                      <div style={{ fontSize: '12px', color: '#5a5f66', marginTop: '2px' }}>
-                        ₹{item.price} each
-                      </div>
-                    </div>
-                    <div className="qty-controls">
-                      <button type="button" onClick={() => updateQty(item.id, -1)}>
-                        -
-                      </button>
-                      <span style={{ fontSize: '13px', fontWeight: 600 }}>{item.qty}</span>
-                      <button type="button" onClick={() => updateQty(item.id, 1)}>
-                        +
-                      </button>
-                    </div>
-                  </div>
-                ))
-              )}
-            </div>
-
-            {cart.length > 0 && !orderPlaced && (
-              <div style={{ borderTop: '1px solid var(--color-border-card)', paddingTop: '14px' }}>
-                <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '12px', fontWeight: 700 }}>
-                  <span>Subtotal</span>
-                  <span>₹{subtotal}</span>
-                </div>
-                <button
-                  type="button"
-                  className="btn-primary btn-primary-lg"
-                  style={{ width: '100%' }}
-                  onClick={() => {
-                    setCart([]);
-                    setOrderPlaced(true);
-                  }}
-                >
-                  Place Order · ₹{subtotal}
-                </button>
-              </div>
-            )}
           </aside>
         </div>
       )}
