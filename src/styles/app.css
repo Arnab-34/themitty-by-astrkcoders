@@ -271,7 +271,7 @@
   flex-direction: column;
   justify-content: center;
   gap: 14px;
-  background: linear-gradient(135deg, #ffffff 0%, #fff6f4 100%);
+  background: linear-gradient(135deg, #ffffff 0%, #e8f3e5 100%);
 }
 
 .hero-pill {
