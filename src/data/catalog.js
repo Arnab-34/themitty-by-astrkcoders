@@ -52,8 +52,7 @@ export const PRODUCTS = [
     image: '/images/products/pot-01.jpeg',
     gallery: ['/images/products/pot-01.jpeg'],
     colors: [
-      { name: 'Warm Terracotta', hex: '#d99b78' },
-      { name: 'Slate Grey', hex: '#8e9699' },
+      { name: 'Terracotta & Slate', hex: '#d99b78' },
     ],
     variants: [
       { label: '10 inch (Single)', price: 85, originalPrice: 120 },
@@ -98,7 +97,6 @@ export const PRODUCTS = [
     gallery: ['/images/products/pot-10.jpeg'],
     colors: [
       { name: 'Cream & Natural', hex: '#f2eadc' },
-      { name: 'Pastel Blush', hex: '#efd5ce' },
     ],
     variants: [
       { label: 'Standard Tabletop', price: 350, originalPrice: 440 },
@@ -444,8 +442,7 @@ export const PRODUCTS = [
     image: '/images/products/pot-02.jpeg',
     gallery: ['/images/products/pot-02.jpeg', '/images/products/pot-02-2.jpeg'],
     colors: [
-      { name: 'Terracotta Wave', hex: '#d46a4e' },
-      { name: 'Forest Olive', hex: '#5c7a52' },
+      { name: 'Colourwave Terracotta', hex: '#d46a4e' },
     ],
     variants: [
       { label: '10 inch', price: 425, originalPrice: 520, image: '/images/products/pot-02.jpeg' },
@@ -490,7 +487,6 @@ export const PRODUCTS = [
     gallery: ['/images/products/pot-03.jpeg'],
     colors: [
       { name: 'Classic Terracotta', hex: '#c86446' },
-      { name: 'Charcoal', hex: '#3d4043' },
     ],
     variants: [
       { label: '10 inch', price: 128, originalPrice: 165 },
@@ -577,7 +573,6 @@ export const PRODUCTS = [
     gallery: ['/images/products/pot-05.jpeg'],
     colors: [
       { name: 'Terracotta', hex: '#c96f4b' },
-      { name: 'Ivory', hex: '#f3efe6' },
     ],
     variants: [
       { label: 'Medium / 9 inch', price: 153, originalPrice: 195 },
@@ -621,7 +616,6 @@ export const PRODUCTS = [
     gallery: ['/images/products/pot-06.webp'],
     colors: [
       { name: 'Terracotta', hex: '#cc6d49' },
-      { name: 'Assorted', hex: '#00b566' },
     ],
     variants: [
       { label: 'Small / 4 inch (1 pc)', price: 24, originalPrice: 35 },
@@ -665,7 +659,6 @@ export const PRODUCTS = [
     gallery: ['/images/products/pot-08.jpeg'],
     colors: [
       { name: 'Glossy White', hex: '#f7f7f7' },
-      { name: 'Soft Sage', hex: '#9ab89e' },
     ],
     variants: [
       { label: '8 inch', price: 110, originalPrice: 145 },
@@ -760,7 +753,6 @@ export const PRODUCTS = [
     gallery: ['/images/products/pot-07.jpeg'],
     colors: [
       { name: 'Terracotta Red', hex: '#c85a3f' },
-      { name: 'Forest Green', hex: '#2f6f44' },
     ],
     variants: [
       { label: '11.5 inch Railing Hook', price: 65, originalPrice: 90 },
